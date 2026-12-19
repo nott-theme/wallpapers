@@ -1,0 +1,435 @@
+{
+  "name": "NOTT",
+  "version": "0.1.0",
+  "homepage": "https://nottlab.org/theme",
+  "variants": {
+    "nott": {
+      "name": "Nótt",
+      "appearance": "dark",
+      "colors": {
+        "night": "#000000",
+        "base": "#151517",
+        "raised": "#1E1E21",
+        "line": "#2B2B2F",
+        "selection": "#37324E",
+        "muted": "#686870",
+        "fg": "#ECECF0",
+        "fg2": "#BABAC0",
+        "comment": "#828FA1",
+        "rose": "#FD86A6",
+        "red": "#FD7D55",
+        "orange": "#FDA66F",
+        "yellow": "#F6D768",
+        "emerald": "#71E5AC",
+        "cyan": "#61EDED",
+        "blue": "#99C1FD",
+        "violet": "#9E95FC",
+        "core": "#F43F5E",
+        "core-fill": "#DF274E",
+        "success": "#7DD3A8",
+        "success-text": "#7DD3A8",
+        "warning": "#F0C36A",
+        "warning-text": "#F0C36A",
+        "danger": "#FF8A8A",
+        "danger-text": "#FF8A8A",
+        "focus": "#BABAC0"
+      },
+      "ansi": [
+        "#2B2B2F",
+        "#FD7D55",
+        "#71E5AC",
+        "#F6D768",
+        "#99C1FD",
+        "#FD86A6",
+        "#61EDED",
+        "#ECECF0",
+        "#828FA1",
+        "#FD9C7E",
+        "#7DF9BC",
+        "#FEEBA7",
+        "#B6D3FE",
+        "#FDA5BA",
+        "#7DFEFE",
+        "#FFFFFF"
+      ]
+    },
+    "dagr": {
+      "name": "Dagr",
+      "appearance": "light",
+      "colors": {
+        "night": "#F3F3F6",
+        "base": "#FFFFFF",
+        "raised": "#F9F9FA",
+        "line": "#DFDFE3",
+        "selection": "#E0DBFC",
+        "muted": "#888890",
+        "fg": "#17171B",
+        "fg2": "#4F4F55",
+        "comment": "#5B697B",
+        "rose": "#BC1F4F",
+        "red": "#D33E0D",
+        "orange": "#954808",
+        "yellow": "#8E6C0B",
+        "emerald": "#0D7C59",
+        "cyan": "#137C96",
+        "blue": "#3764CD",
+        "violet": "#793CBB",
+        "core": "#F43F5E",
+        "core-fill": "#DF274E",
+        "success": "#3F8F6B",
+        "success-text": "#2F7A57",
+        "warning": "#A87F2E",
+        "warning-text": "#8A6820",
+        "danger": "#C0504F",
+        "danger-text": "#C0504F",
+        "focus": "#4F4F55"
+      },
+      "ansi": [
+        "#DFDFE3",
+        "#D33E0D",
+        "#0D7C59",
+        "#8E6C0B",
+        "#3764CD",
+        "#BC1F4F",
+        "#137C96",
+        "#17171B",
+        "#5B697B",
+        "#B73509",
+        "#09684B",
+        "#795C08",
+        "#2450BD",
+        "#A20A41",
+        "#0A6A80",
+        "#000000"
+      ]
+    }
+  },
+  "tokens": {
+    "night": {
+      "name": "Night",
+      "group": "ui",
+      "role": "Window frame",
+      "usage": "Title bar, sidebars, panels and the frame around the editor."
+    },
+    "base": {
+      "name": "Base",
+      "group": "ui",
+      "role": "Editor background",
+      "usage": "Editor and terminal background. Every contrast figure in this spec is measured on it."
+    },
+    "raised": {
+      "name": "Raised",
+      "group": "ui",
+      "role": "Current line, popovers",
+      "usage": "Current line, hover, popovers, menus and widgets."
+    },
+    "line": {
+      "name": "Line",
+      "group": "ui",
+      "role": "Dividers",
+      "usage": "Dividers and indent guides, where an app needs one. ANSI black."
+    },
+    "selection": {
+      "name": "Selection",
+      "group": "ui",
+      "role": "Selection",
+      "usage": "Selected text, search matches and other occurrences of the word under the caret."
+    },
+    "muted": {
+      "name": "Muted",
+      "group": "ui",
+      "role": "Line numbers",
+      "usage": "Line numbers, whitespace markers and ignored files. Never for text that has to be read."
+    },
+    "fg": {
+      "name": "Foreground",
+      "group": "text",
+      "role": "Text",
+      "usage": "Variables, properties, operators, punctuation and any token without a rule."
+    },
+    "fg2": {
+      "name": "Foreground 2",
+      "group": "text",
+      "role": "Secondary text",
+      "usage": "Inactive tabs, labels, the current line number and other secondary text."
+    },
+    "comment": {
+      "name": "Comment",
+      "group": "text",
+      "role": "Comments",
+      "usage": "Comments and doc blocks, in italic."
+    },
+    "rose": {
+      "name": "Rose",
+      "group": "accent",
+      "role": "Keywords, storage",
+      "usage": "Keywords, storage and control flow, template braces, headings in prose."
+    },
+    "red": {
+      "name": "Red",
+      "group": "accent",
+      "role": "Errors, deletions",
+      "usage": "Invalid code and deleted lines. It sits far enough from rose that an error never reads as a keyword."
+    },
+    "orange": {
+      "name": "Orange",
+      "group": "accent",
+      "role": "Numbers, parameters",
+      "usage": "Numbers, booleans and null. Parameters, in italic."
+    },
+    "yellow": {
+      "name": "Yellow",
+      "group": "accent",
+      "role": "Strings",
+      "usage": "Strings, and code inside prose."
+    },
+    "emerald": {
+      "name": "Emerald",
+      "group": "accent",
+      "role": "Functions",
+      "usage": "Functions and methods, where they are defined and where they are called. Inserted lines."
+    },
+    "cyan": {
+      "name": "Cyan",
+      "group": "accent",
+      "role": "Built-ins, regex, tags",
+      "usage": "Built-in types and objects, regular expressions, escapes, tags and attributes."
+    },
+    "blue": {
+      "name": "Blue",
+      "group": "accent",
+      "role": "Classes, types",
+      "usage": "Classes, types, interfaces and namespaces. Links."
+    },
+    "violet": {
+      "name": "Violet",
+      "group": "accent",
+      "role": "this, self, constants",
+      "usage": "this, self and super, named constants, enum members and type parameters, in italic."
+    },
+    "core": {
+      "name": "Core",
+      "group": "core",
+      "role": "Caret",
+      "usage": "The caret and the mark. Never text, and never a fill under text."
+    },
+    "core-fill": {
+      "name": "Core fill",
+      "group": "core",
+      "role": "Primary button fill",
+      "usage": "Primary buttons and filled badges with text, always under a white label. Core darkened just enough for white to reach 4.5:1."
+    },
+    "success": {
+      "name": "Success",
+      "group": "functional",
+      "role": "Success",
+      "usage": "Icons, dots and fills for passed checks, added files and healthy states."
+    },
+    "success-text": {
+      "name": "Success text",
+      "group": "functional",
+      "role": "Success text",
+      "usage": "Words in a success state, such as a passed test."
+    },
+    "warning": {
+      "name": "Warning",
+      "group": "functional",
+      "role": "Warning",
+      "usage": "Icons, dots and fills for warnings, modified files and states that need a look."
+    },
+    "warning-text": {
+      "name": "Warning text",
+      "group": "functional",
+      "role": "Warning text",
+      "usage": "Words in a warning state, such as a warning in a build log."
+    },
+    "danger": {
+      "name": "Danger",
+      "group": "functional",
+      "role": "Danger",
+      "usage": "Icons, dots, fills and wavy underlines for errors, failed checks and removed files."
+    },
+    "danger-text": {
+      "name": "Danger text",
+      "group": "functional",
+      "role": "Danger text",
+      "usage": "Words in an error state, such as an error message."
+    },
+    "focus": {
+      "name": "Focus",
+      "group": "functional",
+      "role": "Focus ring",
+      "usage": "The keyboard focus ring. It is neutral on purpose: a coloured ring would read as a state."
+    }
+  },
+  "syntax": [
+    {
+      "covers": "Comments and doc blocks",
+      "color": "comment",
+      "style": "italic",
+      "scopes": ["comment", "punctuation.definition.comment"]
+    },
+    {
+      "covers": "Keywords, storage and control flow",
+      "color": "rose",
+      "scopes": ["keyword", "storage.type", "storage.modifier", "keyword.operator.new", "keyword.operator.expression", "keyword.operator.word"]
+    },
+    {
+      "covers": "Template braces such as ${ }",
+      "color": "rose",
+      "scopes": ["punctuation.definition.template-expression", "punctuation.section.embedded"]
+    },
+    {
+      "covers": "Operators written as symbols",
+      "color": "fg",
+      "scopes": ["keyword.operator"]
+    },
+    {
+      "covers": "Variables and properties",
+      "color": "fg",
+      "scopes": ["variable", "variable.other.property", "support.variable.property", "meta.definition.variable variable.other.constant"]
+    },
+    {
+      "covers": "Functions and methods",
+      "color": "emerald",
+      "scopes": ["entity.name.function", "support.function", "variable.function"]
+    },
+    {
+      "covers": "Classes, types, interfaces and namespaces",
+      "color": "blue",
+      "scopes": ["entity.name.type", "entity.name.class", "entity.other.inherited-class", "entity.name.namespace"]
+    },
+    {
+      "covers": "Built-in types, classes and objects; CSS properties and JSON keys",
+      "color": "cyan",
+      "scopes": ["support.type", "support.class", "support.variable", "storage.type.primitive", "storage.type.built-in"]
+    },
+    {
+      "covers": "Regular expressions",
+      "color": "cyan",
+      "scopes": ["string.regexp", "string.regexp keyword", "string.regexp constant", "string.regexp punctuation"]
+    },
+    {
+      "covers": "Escapes and format placeholders",
+      "color": "cyan",
+      "scopes": ["constant.character.escape", "constant.other.placeholder"]
+    },
+    {
+      "covers": "Tags",
+      "color": "cyan",
+      "scopes": ["entity.name.tag"]
+    },
+    {
+      "covers": "Attributes",
+      "color": "cyan",
+      "style": "italic",
+      "scopes": ["entity.other.attribute-name"]
+    },
+    {
+      "covers": "Strings",
+      "color": "yellow",
+      "scopes": ["string", "string.quoted", "string.template"]
+    },
+    {
+      "covers": "Numbers, booleans, null and units",
+      "color": "orange",
+      "scopes": ["constant.numeric", "constant.language", "keyword.other.unit"]
+    },
+    {
+      "covers": "Parameters",
+      "color": "orange",
+      "style": "italic",
+      "scopes": ["variable.parameter"]
+    },
+    {
+      "covers": "this, self and super",
+      "color": "violet",
+      "style": "italic",
+      "scopes": ["variable.language", "variable.parameter.function.language.special"]
+    },
+    {
+      "covers": "Named constants and enum members",
+      "color": "violet",
+      "style": "italic",
+      "scopes": ["variable.other.constant", "variable.other.enummember", "constant.other.caps"]
+    },
+    {
+      "covers": "Type parameters",
+      "color": "violet",
+      "style": "italic",
+      "scopes": ["entity.name.type.parameter", "meta.type.parameters entity.name.type"]
+    },
+    {
+      "covers": "Invalid code",
+      "color": "red",
+      "scopes": ["invalid", "invalid.illegal"]
+    },
+    {
+      "covers": "Deprecated code",
+      "color": "red",
+      "style": "strikethrough",
+      "scopes": ["invalid.deprecated"]
+    },
+    {
+      "covers": "Inserted lines",
+      "color": "emerald",
+      "scopes": ["markup.inserted"]
+    },
+    {
+      "covers": "Deleted lines",
+      "color": "red",
+      "scopes": ["markup.deleted"]
+    },
+    {
+      "covers": "Changed lines",
+      "color": "yellow",
+      "scopes": ["markup.changed"]
+    },
+    {
+      "covers": "Headings in prose",
+      "color": "rose",
+      "style": "bold",
+      "scopes": ["markup.heading", "entity.name.section", "punctuation.definition.heading"]
+    },
+    {
+      "covers": "List markers",
+      "color": "rose",
+      "scopes": ["punctuation.definition.list"]
+    },
+    {
+      "covers": "Code inside prose",
+      "color": "yellow",
+      "scopes": ["markup.inline.raw", "markup.raw.block", "markup.fenced_code"]
+    },
+    {
+      "covers": "Links",
+      "color": "blue",
+      "style": "underline",
+      "scopes": ["markup.underline.link", "string.other.link"]
+    },
+    {
+      "covers": "Quotes",
+      "color": "comment",
+      "style": "italic",
+      "scopes": ["markup.quote"]
+    },
+    {
+      "covers": "Bold text",
+      "color": "fg",
+      "style": "bold",
+      "scopes": ["markup.bold"]
+    },
+    {
+      "covers": "Italic text",
+      "color": "fg",
+      "style": "italic",
+      "scopes": ["markup.italic"]
+    },
+    {
+      "covers": "Struck-through text",
+      "color": "fg",
+      "style": "strikethrough",
+      "scopes": ["markup.strikethrough"]
+    }
+  ]
+}
