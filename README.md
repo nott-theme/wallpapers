@@ -1,6 +1,6 @@
 # NOTT Wallpapers
 
-Wallpapers for Nótt, Rökkr and Dagr, the three variants of [NOTT theme](https://github.com/nott-theme/nott). The four sets are drawn in code; Ridge is drawn by hand.
+Wallpapers for Nótt, Rökkr and Dagr, the three variants of [NOTT theme](https://github.com/nott-theme/nott). The four sets are drawn in code; Ridge is an illustration.
 
 <!-- screenshot -->
 
@@ -15,7 +15,7 @@ Wallpapers for Nótt, Rökkr and Dagr, the three variants of [NOTT theme](https:
 
 ## Ridge
 
-The NOTT robot with his lantern on a mountain road at twilight: `rokkr/ridge-desktop.png` and `rokkr/ridge-phone.png`. A hand-drawn picture, so the scripts do not draw it.
+The NOTT robot with his lantern on a mountain road, at night in `nott/`, at twilight in `rokkr/` and by day in `dagr/` (`ridge-desktop.png`, `ridge-phone.png`). It is an illustration, so the scripts do not draw it.
 
 ## Sizes
 
