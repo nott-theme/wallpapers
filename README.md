@@ -1,6 +1,6 @@
 # NOTT Wallpapers
 
-Wallpapers for Nótt, Rökkr and Dagr, the three variants of [NOTT theme](https://github.com/nott-theme/nott). Every picture is drawn in code.
+Wallpapers for Nótt, Rökkr and Dagr, the three variants of [NOTT theme](https://github.com/nott-theme/nott). The four sets are drawn in code; Ridge is drawn by hand.
 
 <!-- screenshot -->
 
@@ -13,7 +13,13 @@ Wallpapers for Nótt, Rökkr and Dagr, the three variants of [NOTT theme](https:
 | `shift` | A doodle of the night shift (the day shift on Dagr), with the NOTT crew member's rose caret eye. |
 | `vindr` | The night wind: engraved streamlines curling around two vortices, with one rose thread. |
 
-Each set comes in two sizes: `desktop` is 3840×2400 and `phone` is 1290×2796.
+## Ridge
+
+The NOTT robot with his lantern on a mountain road at twilight: `rokkr/ridge-desktop.png` and `rokkr/ridge-phone.png`. A hand-drawn picture, so the scripts do not draw it.
+
+## Sizes
+
+Every picture comes in two sizes: `desktop` is 3840×2400 and `phone` is 1290×2796.
 
 - The `nott` folder holds the Nótt pictures, on Night `#000000`.
 - The `rokkr` folder holds the Rökkr pictures, on graphite `#181818`. They are the Nótt drawings, inked in Rökkr's greys.
