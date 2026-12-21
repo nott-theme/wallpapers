@@ -4,8 +4,13 @@ import {inflateSync} from 'node:zlib'
 // The palette is palette.json in this repository, a copy of palette/palette.json from
 // nott-theme/nott, or the file named in NOTT_PALETTE.
 const source=process.env.NOTT_PALETTE||new URL('../palette.json',import.meta.url)
-const {nott,dagr}=JSON.parse(readFileSync(source)).variants
-export const N=nott.colors, D=dagr.colors
+const {nott,rokkr,dagr}=JSON.parse(readFileSync(source)).variants
+export const N=nott.colors, R=rokkr.colors, D=dagr.colors
+// The variants, each drawn into its own folder. Rökkr is Nótt on graphite: the same
+// drawings and the same roles, inked in Rökkr's own greys.
+export const VARIANTS=['nott','rokkr','dagr']
+// The colours that ink a dark variant: Nótt's on Night, Rökkr's on graphite.
+export const ink=variant=>variant==='rokkr'?R:N
 export function random(seed){
   let x=seed>>>0
   return ()=>{ x^=x<<13; x^=x>>>17; x^=x<<5; return (x>>>0)/4294967296 }
@@ -16,17 +21,17 @@ export const circle=(x,y,r,attr='')=>`<circle cx="${round(x)}" cy="${round(y)}" 
 export const rect=(x,y,w,h,r,fill,alpha=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" opacity="${alpha}"/>`
 export const stroke=(color,width,opacity=1)=>`stroke="${color}" stroke-width="${round(width)}" stroke-opacity="${opacity}"`
 export const path=(d,attr='')=>`<path d="${d}" ${attr}/>`
-export function paper(day){
+export function paper(variant){
   const sheet=(color,alpha)=>rect(0,0,'100%','100%',0,color,alpha)
   // Dagr: the day sky, Blue at 38 % over Night (#ACBDE6). The lightest daylight tone that keeps
   // Telegram's white service text at 3:1 on its pill.
-  return day ? sheet(D.night,1)+sheet(D.blue,.38) : sheet(N.night,1)
+  return variant==='dagr' ? sheet(D.night,1)+sheet(D.blue,.38) : sheet(ink(variant).night,1)
 }
-export function svg(w,h,day,art,preview=false){
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${preview?1600:w}" height="${preview?1000:h}" viewBox="0 0 ${w} ${h}">${paper(day)}<g fill="none" stroke-linecap="round" stroke-linejoin="round">${art}</g>${preview?chat(day):''}</svg>`
+export function svg(w,h,variant,art,preview=false){
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${preview?1600:w}" height="${preview?1000:h}" viewBox="0 0 ${w} ${h}">${paper(variant)}<g fill="none" stroke-linecap="round" stroke-linejoin="round">${art}</g>${preview?chat(variant):''}</svg>`
 }
-function chat(day){
-  let c=day?D:N, result='<g transform="scale(2.4)">'
+function chat(variant){
+  let c=variant==='dagr'?D:ink(variant), result='<g transform="scale(2.4)">'
   function bubble(right,y,width,lines,quote=false){
     const x=right?1572-width:28, h=32+20*(lines.length-1)+12+(quote?56:0)
     result+=rect(x,y,width,h,16,right?c.selection:c.base)

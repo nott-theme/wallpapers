@@ -1,4 +1,4 @@
-import {N,D,random,round,point,path,circle,stroke,pixels,raster,svg} from './base.mjs'
+import {N,D,ink,random,round,point,path,circle,stroke,pixels,raster,svg} from './base.mjs'
 import assert from 'node:assert/strict'
 export const seed=315009
 const W=1920,H=1200
@@ -11,7 +11,8 @@ function star(x,y,r){
   return path('M'+pt(0,-1)+'Q'+pt(.1,-.12)+' '+pt(.86,0)+'Q'+pt(.1,.12)+' '+pt(0,1)+
               'Q'+pt(-.1,.12)+' '+pt(-.86,0)+'Q'+pt(-.1,-.12)+' '+pt(0,-1)+'Z')
 }
-function monitor(day){
+function monitor(variant){
+  const day=variant==='dagr', K=ink(variant)
   // The head leans forward. The side tapers into the top of the case,
   // with a second return along the lower edge and a short spring lead.
   const casework=path('M-18 -62C-38 -65 -50 -55 -58 -34L-72 -23Q-77 -19 -78 -10L-81 17Q-82 23 -77 27L-62 36Q-59 42 -52 44Q14 61 39 62Q52 63 61 58 M-62 36Q-62 6 -55 -24 M-78 26L-62 20')+
@@ -20,9 +21,9 @@ function monitor(day){
   const glass=path('M-21 -37Q-19 -47 -10 -45Q28 -38 60 -25Q68 -22 66 -13L57 34Q55 44 47 42Q2 33 -23 26Q-31 24 -30 16Q-27 -12 -21 -37Z')
   const face='<g transform="translate(22 -1) rotate(12.8)">'+
     path('M-11 -12V12',stroke(N.core,6.6))+
-    path('M5 4Q15 -11 25 4',stroke(day?D.comment:N.muted,5,day?.91:.66))+'</g>'
+    path('M5 4Q15 -11 25 4',stroke(day?D.comment:K.muted,5,day?.91:.66))+'</g>'
   const lead=path('M-70 31C-82 44 -79 61 -65 64C-53 66 -54 52 -61 56C-70 61 -61 75 -48 71C-35 67 -42 56 -48 62C-55 70 -41 81 -30 73L-22 67 M-25 63L-19 71')
-  return `<g opacity="${day?.61:1}" ${stroke(day?D.comment:N.line,3.2)}>${casework+bezel+glass+lead}</g>`+face
+  return `<g opacity="${day?.61:1}" ${stroke(day?D.comment:K.line,3.2)}>${casework+bezel+glass+lead}</g>`+face
 }
 
 const key=(x,y,a)=>`<g transform="translate(${x} ${y})">`+
@@ -32,9 +33,10 @@ const key=(x,y,a)=>`<g transform="translate(${x} ${y})">`+
 // Nominal span of each original drawing, for optical sizing.
 const spans={phase:83,weather:85,coffee:83,keys:90,tag:83,barcode:88,parcel:85,trolley:92,
   trend:80,slip:89,dial:85,cord:102,spark:74,caret:76,lens:84}
-export function vocabulary(day){
+export function vocabulary(variant){
+  const day=variant==='dagr'
   return {
-    crt:monitor(day),
+    crt:monitor(variant),
     phase:day?circle(0,0,24)+rays(33,43,12):
       path('M-3 -39A39 39 0 1 0 38 9C10 22 -17 -11 -3 -39Z')+star(20,-19,13),
     weather:day?path('M-27 24A18 18 0 0 1 -27 -12C-19 -42 22 -40 26 -9A16.5 16.5 0 1 1 29 24Z M-27 -12Q-20 -12 -15 -7 M26 -9Q21 -9 18 -6'):
@@ -119,26 +121,27 @@ export function scatter(){
   assert(gap>=155)
   return sites
 }
-export function icon(p,icons,day){
+export function icon(p,icons,variant){
   if(p.k==='crt')return icons.crt
-  const pen=stroke(day?D.blue:N.line,2.85/p.scale,day?.275:.88)
+  const day=variant==='dagr'
+  const pen=stroke(day?D.blue:ink(variant).line,2.85/p.scale,day?.275:.88)
   return `<g transform="scale(${p.scale})" ${pen}>${icons[p.k]}</g>`
 }
-function repeat(sites,day,width,height,scale,X,Y){
-  let items='',icons=vocabulary(day)
+function repeat(sites,variant,width,height,scale,X,Y){
+  let items='',icons=vocabulary(variant)
   for(const p of sites){
     for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){
       let u=p.x+i*W,v=p.y+j*H
       if(u< -110||u>W+110||v< -110||v>H+110)continue
-      items+=`<g transform="translate(${point(u,v)}) rotate(${p.angle})">${icon(p,icons,day)}</g>`
+      items+=`<g transform="translate(${point(u,v)}) rotate(${p.angle})">${icon(p,icons,variant)}</g>`
     }
   }
   return `<defs><pattern id="crew" patternUnits="userSpaceOnUse" width="${W}" height="${H}" patternTransform="scale(${scale}) translate(${X} ${Y})"><g fill="none" stroke-linecap="round" stroke-linejoin="round">${items}</g></pattern></defs><rect width="${width}" height="${height}" fill="url(#crew)"/>`
 }
-function check(sites,day,scale){
+function check(sites,variant,scale){
   // Compare translated strips that straddle each tile boundary.
   const m=110,a=W*scale,b=H*scale,w=a+2*m,h=b+2*m
-  const {data,bpp}=pixels(raster(svg(w,h,day,repeat(sites,day,w,h,scale,m/scale,m/scale))))
+  const {data,bpp}=pixels(raster(svg(w,h,variant,repeat(sites,variant,w,h,scale,m/scale,m/scale))))
   for(let y=0;y<h;y++){
     const offset=y*w*bpp, right=offset+a*bpp
     assert(data.subarray(offset,offset+2*m*bpp).equals(data.subarray(right,right+2*m*bpp)),'horizontal seam')
@@ -147,8 +150,8 @@ function check(sites,day,scale){
 }
 export function design(w,h,phone){
   const sites=scatter(),scale=phone?.875:1
-  return day=>{
-    check(sites,day,scale)
-    return repeat(sites,day,w,h,scale,phone?-544:300,phone?-288:40)
+  return variant=>{
+    check(sites,variant,scale)
+    return repeat(sites,variant,w,h,scale,phone?-544:300,phone?-288:40)
   }
 }

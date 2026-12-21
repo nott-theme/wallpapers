@@ -1,4 +1,4 @@
-import {N,D,random,point,stroke,path} from './base.mjs'
+import {N,D,ink,random,point,stroke,path} from './base.mjs'
 export const seed=821507
 const rng=random(seed),table=Float64Array.from({length:65536},()=>rng()*2-1)
 const smooth=t=>t*t*(3-2*t)
@@ -112,16 +112,17 @@ export function design(w,h,phone){
   for(let i=1;i<=LAND;i++)(i%5===0?index:contour).push(trace(z,cols,step,i*INTERVAL,min))
   const coast=trace(z,cols,step,0,min*.6)
   const water=WATER.map(l=>trace(z,cols,step,l,min))
-  return day=>{
+  return variant=>{
+    const day=variant==='dagr', K=ink(variant)
     const s=phone?.86:1
-    const ink=day?D.comment:N.line
-    const sea=day?D.blue:N.line
+    const pen=day?D.comment:K.line
+    const sea=day?D.blue:K.line
     let art=''
     // Waterlines fade with distance from the coast.
     water.forEach((d,j)=>{art+=path(d,stroke(sea,1.6*s,(day?[.42,.3,.2]:[.9,.62,.4])[j]))})
-    art+=path(contour.join(''),stroke(ink,1.8*s,day?.3:.72))
-    art+=path(index.join(''),stroke(ink,2.7*s,day?.5:1))
-    art+=path(coast,stroke(day?D.comment:N.muted,3.2*s,day?.8:.8))
+    art+=path(contour.join(''),stroke(pen,1.8*s,day?.3:.72))
+    art+=path(index.join(''),stroke(pen,2.7*s,day?.5:1))
+    art+=path(coast,stroke(day?D.comment:K.muted,3.2*s,day?.8:.8))
     // The summit carries a survey mark: a small rose triangle, the only rose.
     const [x,y]=summit, r=(phone?10:13)
     art+=`<path d="M${point(x,y-r)}L${point(x+r*.866,y+r*.5)}L${point(x-r*.866,y+r*.5)}Z" fill="${N.core}" stroke="none"/>`

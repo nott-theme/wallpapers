@@ -1,7 +1,7 @@
 // Vindr: the night wind over the sea. Evenly spaced streamlines (Jobard and Lefer, 1997)
 // of a gentle flow that curls around two slow vortices. Each line is a filled ribbon that
 // swells and tapers like an engraved stroke. One short thread is rose.
-import {N,D,random,round} from './base.mjs'
+import {N,D,ink,random,round} from './base.mjs'
 export const seed=470113
 
 const rng=random(seed), table=Float64Array.from({length:65536},()=>rng()*2-1)
@@ -130,10 +130,11 @@ export function design(w,h,phone){
   const [bp,bi]=best, span=Math.round((phone?120:150)/step)
   const thread=ribbon(bp.slice(Math.max(0,bi-span),bi+span),wide*1.05,taper*.9)
 
-  return day=>{
-    const ink=day?D.blue:N.line
+  return variant=>{
+    const day=variant==='dagr'
+    const pen=day?D.blue:ink(variant).line
     const alpha=day?[.2,.3,.42]:[.55,.8,1]
-    let art=groups.map((g,i)=>`<path d="${g.join('')}" fill="${ink}" fill-opacity="${alpha[i]}" stroke="none"/>`).join('')
+    let art=groups.map((g,i)=>`<path d="${g.join('')}" fill="${pen}" fill-opacity="${alpha[i]}" stroke="none"/>`).join('')
     art+=`<path d="${thread}" fill="${N.core}" stroke="none"/>`
     return art
   }

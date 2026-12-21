@@ -3,10 +3,10 @@
 // When a picture is the chat background, Telegram for macOS writes service messages in white
 // on a pill: the picture's mean colour with saturation raised (s + 0.1 + 0.1·(1 − s)) and
 // brightness at 65 %, laid at 50 % opacity over the ground. White on that pill must reach
-// 4.5:1 on Nótt and 3:1 on Dagr, where a lighter sky would lose the text.
+// 4.5:1 on Nótt and Rökkr and 3:1 on Dagr, where a lighter sky would lose the text.
 import {readFileSync,readdirSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
-import {pixels,N,D} from './base.mjs'
+import {pixels,ink,D,VARIANTS} from './base.mjs'
 const root=fileURLToPath(new URL('../',import.meta.url))
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))
 const lin=c=>{c/=255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4}
@@ -27,15 +27,15 @@ function fromHsv(h,s,v){
 // The Dagr sky: Blue at 38 % over Night, as paper() in base.mjs draws it.
 const sky=rgb(D.night).map((n,i)=>rgb(D.blue)[i]*.38+n*.62)
 let failed=0
-for(const variant of ['nott','dagr'])for(const file of readdirSync(root+variant).filter(f=>f.endsWith('.png')).sort()){
+for(const variant of VARIANTS)for(const file of readdirSync(root+variant).filter(f=>f.endsWith('.png')).sort()){
   const {data,bpp}=pixels(readFileSync(root+variant+'/'+file))
   const sum=[0,0,0]
   for(let i=0;i<data.length;i+=bpp){sum[0]+=data[i];sum[1]+=data[i+1];sum[2]+=data[i+2]}
   const mean=sum.map(x=>x/(data.length/bpp)), [h,s,v]=hsv(mean)
   const pill=fromHsv(h,Math.min(1,s+.1+.1*(1-s)),.65*v)
-  const ground=variant==='nott'?rgb(N.night):sky
+  const day=variant==='dagr', ground=day?sky:rgb(ink(variant).night)
   const r=contrast([255,255,255],pill.map((p,i)=>p*.5+ground[i]*.5))
-  const need=variant==='nott'?4.5:3
+  const need=day?3:4.5
   if(r<need)failed++
   console.log(`${r<need?'FAIL':'ok  '} ${variant}/${file}: white service text ${r.toFixed(2)}:1, needs ${need}:1`)
 }

@@ -1,6 +1,6 @@
 # NOTT Wallpapers
 
-Wallpapers for Nótt and Dagr, the dark and light variants of [NOTT theme](https://github.com/nott-theme/nott). Every picture is drawn in code.
+Wallpapers for Nótt, Rökkr and Dagr, the three variants of [NOTT theme](https://github.com/nott-theme/nott). Every picture is drawn in code.
 
 <!-- screenshot -->
 
@@ -16,11 +16,12 @@ Wallpapers for Nótt and Dagr, the dark and light variants of [NOTT theme](https
 Each set comes in two sizes: `desktop` is 3840×2400 and `phone` is 1290×2796.
 
 - The `nott` folder holds the Nótt pictures, on Night `#000000`.
+- The `rokkr` folder holds the Rökkr pictures, on graphite `#181818`. They are the Nótt drawings, inked in Rökkr's greys.
 - The `dagr` folder holds the Dagr pictures, on a day sky `#ACBDE6`.
 
 ## Install
 
-Download a picture from the `nott` or `dagr` folder.
+Download a picture from the `nott`, `rokkr` or `dagr` folder.
 
 - **Telegram for macOS:** **Settings → Appearance → Chat Wallpaper → Select From File**.
 - **macOS desktop:** **System Settings → Wallpaper → Add Photo**.
@@ -29,7 +30,7 @@ Download a picture from the `nott` or `dagr` folder.
 
 ## Manual install
 
-1. Choose the folder that matches your theme: `nott` for NOTT Nótt, `dagr` for NOTT Dagr.
+1. Choose the folder that matches your theme: `nott` for NOTT Nótt, `rokkr` for NOTT Rökkr, `dagr` for NOTT Dagr.
 2. Pick `desktop` for a computer and `phone` for a phone.
 3. Set the picture as the chat background in Telegram, or as your system wallpaper.
 
@@ -49,7 +50,7 @@ node scripts/draw.mjs
 node scripts/check.mjs
 ```
 
-`check.mjs` measures each picture against Telegram's rule for service messages. Over a picture, Telegram writes them in white, on a pill made from the picture's average colour. White must reach 4.5:1 on Nótt and 3:1 on Dagr. That rule is why Dagr sits on a day sky rather than on its light Night `#F3F3F6`.
+`check.mjs` measures each picture against Telegram's rule for service messages. Over a picture, Telegram writes them in white, on a pill made from the picture's average colour. White must reach 4.5:1 on Nótt and Rökkr and 3:1 on Dagr. That rule is why Dagr sits on a day sky rather than on its light Night `#F3F3F6`.
 
 ## License
 

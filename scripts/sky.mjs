@@ -1,4 +1,4 @@
-import {N,D,random,point,path,circle,stroke,round} from './base.mjs'
+import {N,D,ink,random,point,path,circle,stroke,round} from './base.mjs'
 import assert from 'node:assert/strict'
 export const seed=642317
 const rad=Math.PI/180
@@ -136,10 +136,11 @@ export function design(w,h,phone){
     if(!cells.has(key))cells.set(key,[])
     cells.get(key).push(star)
   }
-  return day=>{
+  return variant=>{
+    const day=variant==='dagr', K=ink(variant)
     // Group opacity keeps crossings within one layer at the same density.
     const tones=day?[[D.blue,.16],[D.blue,.29],[D.comment,.49]]:
-                     [[N.base,1],[N.raised,1],[N.line,1]]
+                     [[K.base,1],[K.raised,1],[K.line,1]]
     const layer=(i,draw,dots='')=>{
       const [color,alpha]=tones[i]
       return `<g opacity="${alpha}"><g ${stroke(color,[1.6,2.25,2.85][i]*unit)}>${draw}</g><g fill="${color}">${dots}</g></g>`
