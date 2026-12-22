@@ -1,6 +1,6 @@
 # NOTT Wallpapers
 
-Wallpapers for Nótt, Rökkr and Dagr, the three variants of [NOTT theme](https://github.com/nott-theme/nott). The four sets are drawn in code; Ridge is an illustration.
+Wallpapers for Nótt, Rökkr and Dagr, the three variants of [NOTT theme](https://github.com/nott-theme/nott). Four sets are drawn in code; Lake, Dunes and Ridge are illustrations.
 
 <!-- screenshot -->
 
@@ -13,9 +13,15 @@ Wallpapers for Nótt, Rökkr and Dagr, the three variants of [NOTT theme](https:
 | `shift` | A doodle of the night shift (the day shift on Dagr), with the NOTT crew member's rose caret eye. |
 | `vindr` | The night wind: engraved streamlines curling around two vortices, with one rose thread. |
 
-## Ridge
+## The scenes
 
-The NOTT robot with his lantern on a mountain road, at night in `nott/`, at twilight in `rokkr/` and by day in `dagr/` (`ridge-desktop.png`, `ridge-phone.png`). It is an illustration, so the scripts do not draw it.
+Three illustrations with the NOTT robot, each at night in `nott/`, at twilight in `rokkr/` and by day in `dagr/`. The scripts do not draw them.
+
+| Scene | What it shows |
+| --- | --- |
+| `lake` | He sits on a pier with his clipboard and a lantern, the mountains and the moon in the water. |
+| `dunes` | He warms himself at a camp fire beside his tent, footprints leading up the sand. |
+| `ridge` | He walks a mountain road with his lantern. |
 
 ## Sizes
 
