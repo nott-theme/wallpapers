@@ -1,6 +1,6 @@
 # NOTT Wallpapers
 
-Wallpapers for Nótt, Rökkr and Dagr, the three variants of [NOTT theme](https://github.com/nott-theme/nott). Four sets are drawn in code; Lake, Dunes and Ridge are illustrations.
+Wallpapers for Nótt, Rökkr and Dagr, the three variants of [NOTT theme](https://github.com/nott-theme/nott). Four sets are drawn in code; Lake, Dunes, Ridge and First Light are illustrations.
 
 <!-- screenshot -->
 
@@ -15,17 +15,20 @@ Wallpapers for Nótt, Rökkr and Dagr, the three variants of [NOTT theme](https:
 
 ## The scenes
 
-Three illustrations with the NOTT robot, each at night in `nott/`, at twilight in `rokkr/` and by day in `dagr/`. The scripts do not draw them.
+Four illustrations with the NOTT robot, each at night in `nott/`, at twilight in `rokkr/` and by day in `dagr/`. The scripts do not draw them.
 
 | Scene | What it shows |
 | --- | --- |
 | `lake` | He sits on a pier with his clipboard and a lantern, the mountains and the moon in the water. |
 | `dunes` | He warms himself at a camp fire beside his tent, footprints leading up the sand. |
 | `ridge` | He walks a mountain road with his lantern. |
+| `first-light` | He sits on a roof over the city, from our film First Light: sunset in Rökkr, the eclipse in Nótt, dawn with the crew in Dagr. |
 
 ## Sizes
 
-Every picture comes in two sizes: `desktop` is 3840×2400 and `phone` is 1290×2796.
+Every picture comes in two sizes: `desktop` is 3840×2400 and `phone` is 1290×2796. First Light is a full-colour JPEG, and its `phone` is 1440×3120.
+
+These are the grounds the pictures stand on; First Light keeps the colours of the film.
 
 - The `nott` folder holds the Nótt pictures, on Night `#000000`.
 - The `rokkr` folder holds the Rökkr pictures, on graphite `#181818`. They are the Nótt drawings, inked in Rökkr's greys.
@@ -62,7 +65,7 @@ node scripts/draw.mjs
 node scripts/check.mjs
 ```
 
-`check.mjs` measures each picture against Telegram's rule for service messages. Over a picture, Telegram writes them in white, on a pill made from the picture's average colour. White must reach 4.5:1 on Nótt and Rökkr and 3:1 on Dagr. That rule is why Dagr sits on a day sky rather than on its light Night `#F3F3F6`.
+`check.mjs` measures each PNG against Telegram's rule for service messages. Over a picture, Telegram writes them in white, on a pill made from the picture's average colour. White must reach 4.5:1 on Nótt and Rökkr and 3:1 on Dagr. That rule is why Dagr sits on a day sky rather than on its light Night `#F3F3F6`.
 
 ## License
 
